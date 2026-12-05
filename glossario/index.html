@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossário do Excel | Excel nas Escolas Públicas</title>
+<meta name="description" content="Glossário visual de Excel com passo a passo ilustrado, funções, atalhos e erros comuns.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f8f5,#0d1510);--ink:light-dark(#14211a,#e4efe8);--mute:light-dark(#55665c,#9bb0a3);--g:#107c41;--g2:light-dark(#0b5c30,#5fd08f);--pale:light-dark(#e3f1e8,#16261c);--line:light-dark(#cfe0d5,#26392d);--card:light-dark(#ffffff,#132019);--hl:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+code{font-family:"IBM Plex Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{position:sticky;top:0;z-index:5;box-shadow:0 6px 20px -12px rgba(0,0,0,.35)}
+.title{background:var(--g);color:#fff}
+.title .wrap{display:flex;align-items:center;gap:12px;padding-block:14px}
+.logo{flex:none;width:34px;height:34px;border-radius:6px;background:#fff;color:var(--g);display:grid;place-items:center;font-weight:800;font-size:19px;position:relative}
+.logo::after{content:"";position:absolute;right:-6px;top:6px;bottom:6px;width:10px;border-radius:2px;background:#21a366}
+h1{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.1;font-weight:800}
+.title small{display:block;font-size:14px;color:#d8f0e2}
+.win{margin-left:auto;letter-spacing:6px;opacity:.8}
+.ribbon{background:var(--g)}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+.tabs button{flex:none;font:600 15px Figtree,sans-serif;color:#e8f6ee;background:transparent;border:0;border-radius:8px 8px 0 0;padding:10px 14px;min-height:44px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--card);color:var(--g2)}
+.fbar{background:var(--card);border-bottom:1px solid var(--line)}
+.fbar .wrap{display:flex;padding-block:10px}
+.nb{flex:none;width:120px;border:1px solid var(--line);border-right:0;border-radius:8px 0 0 8px;display:flex;align-items:center;padding:0 12px;font:500 15px "IBM Plex Mono",monospace;color:var(--mute);background:var(--pale)}
+.fx{flex:none;width:44px;display:grid;place-items:center;border:1px solid var(--line);border-right:0;font:italic 600 17px Georgia,serif;color:var(--g2)}
+#q{flex:1;font:500 17px "IBM Plex Mono",monospace;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:0 8px 8px 0;padding:10px 14px;min-height:48px}
+#q:focus-visible,button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+main{padding:22px 0 50px}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin-bottom:14px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.term{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;position:relative}
+.term.how{grid-column:1/-1}
+.term h2{font:500 18px/1.25 "IBM Plex Mono",monospace;color:var(--g2);margin:0 0 4px;padding-right:90px}
+.term.how h2{font:800 22px/1.2 Figtree,sans-serif;color:var(--ink)}
+.cat{position:absolute;top:14px;right:14px;font-size:12px;font-weight:600;color:var(--mute);background:var(--pale);border-radius:999px;padding:2px 9px}
+.syn{display:block;margin:8px 0;background:var(--pale);border-left:3px solid var(--g);padding:7px 10px;border-radius:0 6px 6px 0;font-size:14.5px}
+.term p{margin:6px 0 0;font-size:15px}
+.ex{font-size:14px;color:var(--mute)}.ex code{color:var(--ink)}
+.empty{padding:48px 20px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:10px;background:var(--card)}
+.flow{display:flex;align-items:stretch;gap:6px;margin-top:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.st{flex:1 0 270px;max-width:380px;margin:0 0 36px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
+.st figcaption{display:flex;gap:8px;align-items:flex-start;font-size:15px;font-weight:600;line-height:1.35}
+.st figcaption b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:14px}
+.arr{flex:none;align-self:center;width:34px;color:var(--g2)}
+.vis{margin-top:10px}
+.mk{--r:21px;position:relative;border:1px solid #b9cfc1;border-radius:8px;overflow:visible;background:#fff;color:#1f2a24;font:11px/1.2 Figtree,sans-serif;box-shadow:0 8px 18px -12px rgba(16,124,65,.5);min-height:150px}
+.mk .mt{display:flex;gap:1px;background:#107c41;padding:4px 4px 0;overflow:hidden;white-space:nowrap;border-radius:7px 7px 0 0}
+.mk .mt span{color:#e1f3e8;padding:3px 7px;border-radius:4px 4px 0 0;font-weight:600;position:relative}
+.mk .mt span.on{background:#f3f8f5;color:#0b5c30}
+.mk .mb{display:flex;flex-wrap:wrap;gap:3px;background:#f3f8f5;padding:5px;border-bottom:1px solid #d5e4da}
+.mk .mb span{border:1px solid #d1ddd5;background:#fff;border-radius:3px;padding:2px 5px;font-size:10px;position:relative;white-space:nowrap}
+.mk>.mf:first-child{border-radius:7px 7px 0 0}.mk .mf{display:flex;border-bottom:1px solid #d5e4da;font-family:"IBM Plex Mono",monospace;font-size:10.5px}
+.mk .mf span{padding:3px 6px}.mk .mf span:first-child{width:44px;border-right:1px solid #d5e4da;color:#55665c}
+.mk .mf span:last-child{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk .mf em{color:#107c41;font-family:Georgia,serif;font-weight:700;margin-right:6px}
+.mk table{border-collapse:collapse;width:100%;table-layout:fixed}
+.mk th,.mk td{border:1px solid #e1e8e3;height:var(--r);padding:0 4px;text-align:right;white-space:nowrap;overflow:hidden;position:relative}
+.mk th{background:#eef3f0;color:#6b7b71;font-weight:600;text-align:center;font-size:10px}
+.mk thead th:first-child{width:22px}
+.mk td.t{text-align:left}
+.mk th.hs{background:#cfe9d9;color:#0b5c30}
+.mk td.sel{background:#e2f3e8}
+.mk td.sa{outline:2px solid #107c41;outline-offset:-2px}
+.mk td.ref{outline:2px dashed #2f6fd6;outline-offset:-2px;background:#eaf1fd}
+.mk td.res{outline:2px solid #107c41;outline-offset:-2px;background:#dff2e6;font-weight:800;color:#0b5c30}
+.mk td.b{font-weight:800}
+.mk td.low{background:#fde2df;color:#a3281b}
+.mk td.new,.mk th.new{background:#fff6cc}
+.mk tr.tb1 td{background:#107c41;color:#fff;font-weight:700}
+.mk tr.band td{background:#eef7f1}
+.mk table.bd td{border:1px solid #2a3a31}
+.mk td.mg{text-align:center;font-weight:800;background:#e2f3e8}
+.mk td.wr{white-space:normal;line-height:1.05;font-size:9.5px}
+.mk td.c{text-align:center}
+.mk .fa::after{content:"▾";position:absolute;right:1px;bottom:1px;width:11px;height:11px;font-size:8px;line-height:11px;text-align:center;background:#fff;color:#333;border:1px solid #999}
+.mk .frz{border-bottom:3px solid #6b7b71}
+.mk th.hid{border-right:3px double #6b7b71}
+.mk .ms{border-radius:0 0 7px 7px;display:flex;gap:2px;background:#eef3f0;border-top:1px solid #d5e4da;padding:0 4px;font-size:10px}
+.mk .ms span{padding:3px 8px;color:#6b7b71;position:relative}.mk .ms span.on{background:#fff;color:#0b5c30;font-weight:700;border-bottom:2px solid #107c41}
+.mk .menu{position:absolute;z-index:3;background:#fff;border:1px solid #9fb3a6;border-radius:5px;box-shadow:0 8px 20px rgba(0,0,0,.22);padding:3px;min-width:132px;font-size:10.5px}
+.mk .menu div{padding:3px 8px;border-radius:3px;position:relative;white-space:nowrap}
+.mk .menu .sw{display:inline-block;width:9px;height:9px;border:1px solid #888;margin-right:5px;vertical-align:-1px}
+.mk .dlg{position:absolute;z-index:3;left:50%;top:54%;transform:translate(-50%,-50%);width:82%;max-width:260px;background:#fff;border:1px solid #8aa294;border-radius:6px;box-shadow:0 12px 28px rgba(0,0,0,.28);font-size:10.5px}
+.mk .dlg h5{margin:0;padding:5px 8px;background:#f3f8f5;border-bottom:1px solid #d5e4da;font-size:11px}
+.mk .dlg div{padding:3px 8px;position:relative;display:flex;gap:5px;align-items:center}
+.mk .dlg div::before{content:"";width:9px;height:9px;border:1px solid #777;border-radius:50%;flex:none}
+.mk .dlg div.on::before{background:radial-gradient(#107c41 45%,#fff 50%)}
+.mk .dlg p{margin:0;padding:5px 8px 7px;text-align:right}
+.mk .dlg p span{display:inline-block;border:1px solid #107c41;background:#107c41;color:#fff;border-radius:3px;padding:1px 12px;position:relative}
+.mk .key{position:absolute;z-index:3;left:50%;bottom:28px;transform:translateX(-50%);display:flex;gap:4px;align-items:center;font-weight:800;font-size:12px}
+.mk .key span{background:#fff;border:1px solid #888;border-bottom-width:3px;border-radius:5px;padding:4px 9px;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.mk .hit{outline:2.5px solid #ffd23f!important;outline-offset:0;box-shadow:0 0 0 5px rgba(255,210,63,.45);z-index:2}
+.mk .hit>.cur{position:absolute;right:-3px;bottom:-14px;width:15px;height:20px;z-index:4;pointer-events:none}
+.mk .handle{position:absolute;right:-3px;bottom:-3px;width:6px;height:6px;background:#107c41;border:1px solid #fff;z-index:2}
+.mk .drag{position:absolute;right:1px;top:100%;width:2px;height:calc(var(--n)*var(--r));background:#ffd23f;z-index:3}
+.mk .drag::after{content:"";position:absolute;left:-5px;bottom:-2px;border:6px solid transparent;border-top:8px solid #e0a800}
+.mk .divi{position:absolute;right:-2px;top:0;bottom:0;width:4px;background:#ffd23f}
+.mk .note{position:absolute;z-index:3;background:#fffbe0;border:1px solid #c9b458;padding:4px 6px;border-radius:3px;font-size:10px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.mk td.cm::before{content:"";position:absolute;right:0;top:0;border:4px solid transparent;border-top-color:#c0392b;border-right-color:#c0392b}
+.mk .chart{position:absolute;z-index:3;right:6px;bottom:26px;width:44%;height:52%;background:#fff;border:1px solid #9fb3a6;border-radius:4px;padding:6px;display:flex;align-items:flex-end;gap:8%;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.mk .chart i{flex:1;background:#107c41;border-radius:2px 2px 0 0}
+@media(max-width:700px){.flow{flex-direction:column;overflow:visible}.st{max-width:none;flex:none}.arr{transform:rotate(90deg);height:28px}.nb,.win{display:none}.fx{border-radius:8px 0 0 8px}.gl{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="title"><div class="wrap">
+    <div class="logo" aria-hidden="true">X</div>
+    <div><h1>Glossário do Excel</h1><small>Excel nas Escolas Públicas · material de apoio</small></div>
+    <span class="win" aria-hidden="true">—▢✕</span>
+  </div></div>
+  <div class="ribbon"><div class="wrap"><div class="tabs" id="tabs" role="toolbar" aria-label="Categorias"></div></div></div>
+  <div class="fbar"><div class="wrap">
+    <div class="nb" id="nb" aria-hidden="true">A1</div>
+    <div class="fx" aria-hidden="true">fx</div>
+    <input id="q" type="search" placeholder="Procure: soma, média, excluir linha, tabela…" aria-label="Buscar no glossário" autocomplete="off">
+  </div></div>
+</header>
+
+<main><div class="wrap">
+  <div class="meta">
+    <span id="count" aria-live="polite"></span>
+    <span class="legend"><span><i style="background:#ffd23f"></i>clique aqui</span><span><i style="background:#e2f3e8;outline:2px solid #107c41"></i>selecionado</span><span><i style="background:#eaf1fd;outline:2px dashed #2f6fd6"></i>células usadas na fórmula</span></span>
+  </div>
+  <div class="gl" id="gl"></div>
+</div></main>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const CUR='<svg class="cur" viewBox="0 0 15 20"><path d="M1 1v15l4-4 3 7 3-1.3-3-6.7h6z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+const ARR='<svg class="arr" viewBox="0 0 34 24" aria-hidden="true"><path d="M2 12h26M20 4l9 8-9 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const COLS=['A','B','C','D','E'];
+const TABS=['Arquivo','Página Inicial','Inserir','Dados','Revisão','Exibir'];
+const BTN={'Arquivo':['Salvar','Imprimir','Exportar'],
+'Página Inicial':['Colar','Pincel','N','I','S','Bordas','Preenchimento','Cor da Fonte','Centralizar','Quebrar Texto','Mesclar','Número','Aumentar Casas','Formatação Condicional','Formatar como Tabela','Inserir','Excluir','Σ AutoSoma'],
+'Inserir':['Tabela Dinâmica','Tabela','Imagens','Gráficos Recomendados','Colunas','Linhas','Pizza'],
+'Dados':['Classificar A→Z','Classificar Z→A','Filtro','Remover Duplicatas','Validação de Dados','Texto para Colunas'],
+'Revisão':['Ortografia','Novo Comentário','Proteger Planilha'],
+'Exibir':['Normal','Congelar Painéis','Zoom','Linhas de Grade']};
+const MENU=['Recortar','Copiar','Colar','Inserir…','Excluir…','Limpar Conteúdo','Ocultar'];
+const D=[['Aluno','N1','N2','Média',''],['Ana','7','8','7,5',''],['Bruno','5','6','5,5',''],['Carla','9','9,5','9,25',''],['','','','','']];
+function cells(s){const out=new Set();if(!s)return out;
+  let m=s.match(/^r(\d+)$/);if(m){COLS.forEach(c=>out.add(c+m[1]));return out}
+  m=s.match(/^c([A-E])$/);if(m){for(let r=1;r<=9;r++)out.add(m[1]+r);return out}
+  const [a,b=a]=s.split(':'),c1=COLS.indexOf(a[0]),c2=COLS.indexOf(b[0]),r1=+a.slice(1),r2=+b.slice(1);
+  for(let c=Math.min(c1,c2);c<=Math.max(c1,c2);c++)for(let r=Math.min(r1,r2);r<=Math.max(r1,r2);r++)out.add(COLS[c]+r);return out}
+const hit=on=>on?' hit':'';
+const cur=on=>on?CUR:'';
+function mock(o){
+  let d=(o.d||D).map(r=>[...r,'','','','',''].slice(0,5));
+  if(o.newrow){d.splice(o.newrow-1,0,['','','','',''])}
+  if(o.newcol){const i=COLS.indexOf(o.newcol);d=d.map(r=>{const x=[...r];x.splice(i,0,'');return x.slice(0,5)})}
+  const sel=cells(o.s),ref=cells(o.rg),fill=o.fill?cells(o.fill[0]):new Set(),low=o.cond?cells(o.cond):new Set();
+  const H=o.h||'';const rowSel=/^r\d+$/.test(o.s||''),colSel=/^c[A-E]$/.test(o.s||'');
+  const last=o.s&&!rowSel&&!colSel?o.s.split(':').pop():null;
+  let h='<div class="mk" style="--n:'+(o.n||2)+'">';
+  if(o.t){h+='<div class="mt">'+TABS.map(t=>`<span class="${t===o.t?'on':''}${hit(H==='tab'&&t===o.t)}">${t}${cur(H==='tab'&&t===o.t)}</span>`).join('')+'</div>';
+    h+='<div class="mb">'+BTN[o.t].map(b=>`<span class="${hit(H==='btn'&&b===o.b)}">${esc(b)}${cur(H==='btn'&&b===o.b)}</span>`).join('')+'</div>'}
+  h+=`<div class="mf"><span>${esc(o.nb||(o.at||last||(o.s||'A1').split(':')[0]).replace(/^[rc]/,'')) }</span><span class="${hit(H==='fx')}"><em>fx</em>${esc(o.fx||'')}${cur(H==='fx')}</span></div>`;
+  h+=`<table class="${o.borders?'bd':''}"><thead><tr><th></th>`+COLS.map(c=>{const on=colSel&&o.s==='c'+c||H==='ch:'+c;
+    const isNew=o.newcol===c;return `<th class="${colSel&&o.s==='c'+c||rowSel?'hs':''}${isNew?' new':''}${o.hide===c?' hid':''}${hit(H==='ch:'+c)}">${c}${H==='div:'+c?'<i class="divi hit">'+CUR+'</i>':''}${cur(H==='ch:'+c)}</th>`}).join('')+'</tr></thead><tbody>';
+  d.forEach((row,ri)=>{const r=ri+1;const tcls=o.table?(r===1?'tb1':(r%2?'band':'')):'';
+    h+=`<tr class="${tcls}${o.freeze&&r===1?' frz':''}"><th class="${rowSel&&o.s==='r'+r?'hs':''}${o.newrow===r?' new':''}${hit(H==='rh:'+r)}">${r}${cur(H==='rh:'+r)}</th>`;
+    if(o.merge&&r===1){h+=`<td colspan="4" class="mg${sel.has('A1')?' sel':''}">${esc(row[0])}</td><td></td></tr>`;return}
+    row.forEach((v,ci)=>{const a=COLS[ci]+r;let cl=[];
+      if(isNaN(parseFloat(String(v).replace(/[R$\s.%]/g,'').replace(',','.')))&&v!==''&&!/^[=#]/.test(v))cl.push('t');
+      if(o.center&&sel.has(a))cl.push('c');
+      if(sel.has(a))cl.push('sel');if(a===last||a===o.at)cl.push('sa');
+      if(ref.has(a))cl.push('ref');if(a===o.at&&!o.noRes)cl.push('res');
+      if((o.bold&&r===1)||(o.boldS&&sel.has(a)))cl.push('b');
+      if(low.has(a)&&parseFloat(String(v).replace(',','.'))<6)cl.push('low');
+      if(o.newrow===r||o.newcol===COLS[ci])cl.push('new');
+      if(o.wrap===a)cl.push('wr');if(o.comment===a)cl.push('cm');
+      if(H==='cell:'+a)cl.push('hit');
+      const st=fill.has(a)?` style="background:${o.fill[1]};color:${o.fill[2]||'inherit'}"`:(o.color&&sel.has(a)?` style="color:${o.color}"`:'');
+      const fa=(o.filter||o.table)&&r===1&&v!==''?' fa':'';
+      let inner=esc(o.at===a&&o.v!==undefined?o.v:v);
+      if(a===last&&(o.handle||H==='handle'))inner+=`<i class="handle${hit(H==='handle')}">${cur(H==='handle')}</i>`;
+      if(a===last&&o.drag)inner+='<i class="drag"></i>';
+      if(H==='cell:'+a)inner+=CUR;
+      h+=`<td class="${cl.join(' ')}${fa}"${st}>${inner}</td>`});
+    h+='</tr>'});
+  h+='</tbody></table>';
+  h+='<div class="ms">'+(o.sheets||['Planilha1']).map((s,i)=>`<span class="${i===(o.sheetOn||0)?'on':''}${hit(H==='sheet'&&i===(o.sheetOn||0))}">${esc(s)}${cur(H==='sheet'&&i===(o.sheetOn||0))}</span>`).join('')+`<span class="${hit(H==='plus')}">＋${cur(H==='plus')}</span></div>`;
+  if(o.m){const pos=o.mp||'top:30%;left:34%';h+=`<div class="menu" style="${pos}">`+o.m.map(x=>{const sw=x.match(/^#(\w+)\|(.*)$/);const label=sw?sw[2]:x;const on=H==='menu'&&label===o.mi;
+      return `<div class="${hit(on)}">${sw?`<span class="sw" style="background:#${sw[1]}"></span>`:''}${esc(label)}${cur(on)}</div>`}).join('')+'</div>'}
+  if(o.dl){h+=`<div class="dlg"><h5>${esc(o.dl[0])}</h5>`+o.dl[1].map((x,i)=>`<div class="${i===o.dl[2]?'on':''}${hit(H==='dlg'&&i===o.dl[2])}">${esc(x)}${cur(H==='dlg'&&i===o.dl[2])}</div>`).join('')+`<p><span class="${hit(H==='ok')}">OK${cur(H==='ok')}</span></p></div>`}
+  if(o.key)h+='<div class="key hit">'+o.key.split('+').map(k=>`<span>${esc(k)}</span>`).join('+')+'</div>';
+  if(o.note)h+=`<div class="note" style="${o.note[0]}">${esc(o.note[1])}</div>`;
+  if(o.chart)h+='<div class="chart">'+o.chart.map(v=>`<i style="height:${v*10}%"></i>`).join('')+'</div>';
+  return h+'</div>'}
+
+/* ---------- dados ---------- */
+const PI='Página Inicial';
+const DM=[['Produto','Qtd','Preço','Total',''],['Caneta','10','2,50','',''],['Caderno','4','18,00','',''],['Régua','6','3,00','',''],['','','','','']];
+const H=[ // passo a passo: [nome, caminho, descrição, dica, [[texto, tela], ...]]
+['Inserir linha','Botão direito no número da linha › Inserir','Cria uma linha nova acima da linha escolhida.','Atalho: selecione a linha e aperte Ctrl e +.',[
+ ['Clique no número da linha',{s:'r3',h:'rh:3'}],['Botão direito › Inserir…',{s:'r3',m:MENU,mi:'Inserir…',h:'menu'}],['Pronto: linha nova acima',{s:'r3',newrow:3}]]],
+['Inserir coluna','Botão direito na letra da coluna › Inserir','Cria uma coluna nova à esquerda da coluna escolhida.','',[
+ ['Clique na letra da coluna',{s:'cC',h:'ch:C'}],['Botão direito › Inserir…',{s:'cC',m:MENU,mi:'Inserir…',h:'menu'}],['Pronto: coluna nova',{s:'cC',newcol:'C'}]]],
+['Excluir linha ou coluna','Botão direito › Excluir…','Apaga a linha ou a coluna inteira; o resto sobe ou anda para o lado.','Atalho: Ctrl e − (menos).',[
+ ['Clique no número da linha',{s:'r3',h:'rh:3'}],['Botão direito › Excluir…',{s:'r3',m:MENU,mi:'Excluir…',h:'menu'}],['Pronto: Bruno saiu e Carla subiu',{d:[D[0],D[1],D[3],D[4]]}]]],
+['Inserir células','Botão direito › Inserir…','Abre espaço só nas células escolhidas, empurrando as outras.','',[
+ ['Selecione as células',{s:'B3:C3'}],['Botão direito › Inserir…',{s:'B3:C3',m:MENU,mi:'Inserir…',h:'menu'}],['Escolha para onde empurrar e OK',{s:'B3:C3',dl:['Inserir',['Deslocar células para a direita','Deslocar células para baixo','Linha inteira','Coluna inteira'],1],h:'dlg'}]]],
+['Excluir células','Botão direito › Excluir…','Remove só as células escolhidas e puxa as vizinhas.','',[
+ ['Selecione as células',{s:'B3:C3'}],['Botão direito › Excluir…',{s:'B3:C3',m:MENU,mi:'Excluir…',h:'menu'}],['Escolha para onde puxar e OK',{s:'B3:C3',dl:['Excluir',['Deslocar células para a esquerda','Deslocar células para cima','Linha inteira','Coluna inteira'],1],h:'dlg'}]]],
+['Apagar o conteúdo','Tecla Delete','Apaga o que está dentro da célula; a célula continua no lugar.','Para apagar também cores e bordas: Página Inicial › Limpar › Limpar Tudo.',[
+ ['Selecione as células',{s:'D2:D4'}],['Aperte Delete',{s:'D2:D4',key:'Delete'}],['Pronto: células vazias',{s:'D2:D4',d:D.map((r,i)=>i>0&&i<4?[r[0],r[1],r[2],'','']:r)}]]],
+['Criar tabela','Página Inicial › Formatar como Tabela','Deixa os dados com cara de tabela: cabeçalho colorido, linhas listradas e filtro.','',[
+ ['Clique em uma célula dos dados',{t:PI,s:'B3',h:'cell:B3'}],['Clique em Formatar como Tabela',{t:PI,s:'B3',b:'Formatar como Tabela',h:'btn'}],['Confirme e clique em OK',{t:PI,s:'A1:D4',dl:['Criar Tabela',['Dados em: =$A$1:$D$4','Minha tabela tem cabeçalhos'],1],h:'ok'}],['Pronto: tabela formatada',{table:1}]]],
+['Colocar bordas','Página Inicial › Bordas › Todas as Bordas','Desenha as linhas da tabela. As linhas cinza da tela não saem na impressão; as bordas saem.','',[
+ ['Selecione a tabela',{t:PI,s:'A1:D4'}],['Abra o botão Bordas',{t:PI,s:'A1:D4',b:'Bordas',h:'btn'}],['Escolha Todas as Bordas',{t:PI,s:'A1:D4',m:['Borda Inferior','Borda Superior','Sem Borda','Todas as Bordas','Borda Externa Espessa'],mi:'Todas as Bordas',mp:'top:62px;left:20%',h:'menu'}],['Pronto',{borders:1}]]],
+['Pintar a célula','Página Inicial › Cor de Preenchimento (balde)','Muda a cor de fundo.','',[
+ ['Selecione as células',{t:PI,s:'A1:D1'}],['Clique em Preenchimento',{t:PI,s:'A1:D1',b:'Preenchimento',h:'btn'}],['Escolha a cor',{t:PI,s:'A1:D1',m:['#107c41|Verde','#ffd23f|Amarelo','#e74c3c|Vermelho','#ffffff|Sem Preenchimento'],mi:'Verde',mp:'top:62px;left:36%',h:'menu'}],['Pronto',{fill:['A1:D1','#107c41','#fff']}]]],
+['Mudar a cor da letra','Página Inicial › Cor da Fonte','Muda a cor do texto.','',[
+ ['Selecione as células',{t:PI,s:'D2:D4'}],['Clique em Cor da Fonte e escolha',{t:PI,s:'D2:D4',b:'Cor da Fonte',h:'btn'}],['Pronto',{s:'D2:D4',color:'#c0392b'}]]],
+['Negrito, itálico e sublinhado','Página Inicial › N  I  S','Destaca o texto. Atalhos: Ctrl+N, Ctrl+I, Ctrl+S.','',[
+ ['Selecione o cabeçalho',{t:PI,s:'A1:D1'}],['Clique no N (negrito)',{t:PI,s:'A1:D1',b:'N',h:'btn'}],['Pronto',{s:'A1:D1',boldS:1}]]],
+['Mesclar e centralizar','Página Inicial › Mesclar','Junta várias células em uma só. Ideal para o título.','Não mescle dentro da tabela de dados: atrapalha o filtro.',[
+ ['Selecione as células do título',{t:PI,s:'A1:D1',d:[['Boletim 2º D','','',''],...D.slice(0,3)]}],['Clique em Mesclar',{t:PI,s:'A1:D1',b:'Mesclar',h:'btn',d:[['Boletim 2º D','','',''],...D.slice(0,3)]}],['Pronto: título centralizado',{s:'A1',merge:1,d:[['Boletim 2º D','','',''],...D.slice(0,3)]}]]],
+['Centralizar o texto','Página Inicial › Centralizar','Alinha o conteúdo no meio da célula.','',[
+ ['Selecione as células',{t:PI,s:'B1:D4'}],['Clique em Centralizar',{t:PI,s:'B1:D4',b:'Centralizar',h:'btn'}],['Pronto',{s:'B1:D4',center:1}]]],
+['Quebrar texto','Página Inicial › Quebrar Texto','Faz um texto comprido caber em várias linhas na mesma célula.','Para quebrar onde quiser ao digitar: Alt+Enter.',[
+ ['Clique na célula com texto longo',{t:PI,s:'A2',d:[D[0],['Ana Beatriz Souza','7','8','7,5'],D[2],D[3]]}],['Clique em Quebrar Texto',{t:PI,s:'A2',b:'Quebrar Texto',h:'btn',d:[D[0],['Ana Beatriz Souza','7','8','7,5'],D[2],D[3]]}],['Pronto',{s:'A2',wrap:'A2',d:[D[0],['Ana Beatriz Souza','7','8','7,5'],D[2],D[3]]}]]],
+['Ajustar a largura da coluna','Duplo clique na divisa entre as letras','Faz a coluna caber o conteúdo. Resolve o ####.','',[
+ ['A coluna D está estreita: ####',{d:[['Produto','Qtd','Preço','Total'],['TV','2','2.500,00','#####'],['Sofá','1','3.200,00','#####']]}],['Duplo clique na divisa D|E',{h:'div:D',d:[['Produto','Qtd','Preço','Total'],['TV','2','2.500,00','#####'],['Sofá','1','3.200,00','#####']]}],['Pronto',{d:[['Produto','Qtd','Preço','Total'],['TV','2','2.500,00','5.000,00'],['Sofá','1','3.200,00','3.200,00']]}]]],
+['Ocultar e reexibir','Botão direito › Ocultar','Esconde uma linha ou coluna sem apagar.','Para voltar: selecione as vizinhas › botão direito › Reexibir.',[
+ ['Clique na letra da coluna',{s:'cC',h:'ch:C'}],['Botão direito › Ocultar',{s:'cC',m:MENU,mi:'Ocultar',h:'menu'}],['Pronto: a coluna C sumiu',{hide:'B',d:D.map(r=>[r[0],r[1],r[3],''])}]]],
+['Formato de %, moeda e data','Página Inicial › Número','Muda como o número aparece, sem mudar o valor.','0,15 em porcentagem aparece como 15%.',[
+ ['Selecione os números',{t:PI,s:'B2:B4',d:[['Item','Desconto'],['Caneta','0,1'],['Caderno','0,15'],['Régua','0,2']]}],['Abra Número',{t:PI,s:'B2:B4',b:'Número',h:'btn',d:[['Item','Desconto'],['Caneta','0,1'],['Caderno','0,15'],['Régua','0,2']]}],['Escolha Porcentagem',{t:PI,s:'B2:B4',m:['Geral','Número','Moeda','Data Abreviada','Porcentagem'],mi:'Porcentagem',mp:'top:62px;left:52%',h:'menu',d:[['Item','Desconto'],['Caneta','0,1'],['Caderno','0,15'],['Régua','0,2']]}],['Pronto',{s:'B2:B4',d:[['Item','Desconto'],['Caneta','10%'],['Caderno','15%'],['Régua','20%']]}]]],
+['Casas decimais','Página Inicial › Aumentar Casas','Mostra mais ou menos números depois da vírgula. Só muda a aparência.','Para mudar o valor de verdade, use ARRED.',[
+ ['Selecione as médias',{t:PI,s:'D2:D4'}],['Clique em Aumentar Casas',{t:PI,s:'D2:D4',b:'Aumentar Casas',h:'btn'}],['Pronto: 2 casas',{s:'D2:D4',d:D.map((r,i)=>i>0&&i<4?[r[0],r[1],r[2],['7,50','5,50','9,25'][i-1]]:r)}]]],
+['Copiar a fórmula para baixo','Alça de preenchimento','Repete a fórmula nas outras linhas, ajustando os endereços sozinha.','Duplo clique na alça desce até o fim dos dados.',[
+ ['Clique na célula da fórmula',{s:'D2',fx:'=(B2+C2)/2',d:D.map((r,i)=>i>1&&i<4?[r[0],r[1],r[2],'']:r),handle:1}],['Arraste o quadradinho para baixo',{s:'D2',h:'handle',drag:1,fx:'=(B2+C2)/2',d:D.map((r,i)=>i>1&&i<4?[r[0],r[1],r[2],'']:r)}],['Pronto: D3 e D4 calculadas',{s:'D2:D4',fx:'=(B4+C4)/2',nb:'D4'}]]],
+['Sequência automática','Alça de preenchimento','Continua números, dias da semana, meses e datas.','Funciona com jan, fev… e seg, ter…',[
+ ['Digite 1 e 2 e selecione os dois',{s:'A1:A2',d:[['1'],['2'],[''],['']]}],['Arraste a alça para baixo',{s:'A1:A2',h:'handle',drag:1,n:2,d:[['1'],['2'],[''],['']]}],['Pronto',{s:'A1:A4',d:[['1'],['2'],['3'],['4']]}]]],
+['Colar só os valores','Botão direito › Opções de Colagem › Valores','Cola o resultado da fórmula, sem a fórmula.','',[
+ ['Copie as células',{s:'D2:D4',key:'Ctrl+C'}],['Botão direito no destino',{s:'E2',m:['Opções de Colagem:','Colar','Valores (123)','Fórmulas','Transpor'],mi:'Valores (123)',h:'menu',mp:'top:44%;left:46%'}],['Pronto: só os números',{s:'E2:E4',fx:'7,5',d:D.map((r,i)=>i>0&&i<4?[...r.slice(0,4),r[3]]:r)}]]],
+['Pincel de formatação','Página Inicial › Pincel','Copia só a aparência (cor, borda, fonte) de uma célula para outras.','Duplo clique no pincel para usar várias vezes.',[
+ ['Clique na célula modelo',{t:PI,s:'A1',fill:['A1','#107c41','#fff']}],['Clique no Pincel',{t:PI,s:'A1',b:'Pincel',h:'btn',fill:['A1','#107c41','#fff']}],['Passe nas outras células',{s:'B1:D1',h:'cell:D1',fill:['A1:D1','#107c41','#fff']}]]],
+['Formatação condicional','Página Inicial › Formatação Condicional','Pinta sozinho conforme o valor. Ex.: notas abaixo de 6 em vermelho.','',[
+ ['Selecione as notas',{t:PI,s:'B2:D4'}],['Abra Formatação Condicional',{t:PI,s:'B2:D4',b:'Formatação Condicional',h:'btn'}],['Realçar Regras › É Menor do que',{t:PI,s:'B2:D4',m:['Realçar Regras das Células ›','  É Maior do que…','  É Menor do que…','  Está Entre…','Barras de Dados ›','Escalas de Cor ›'],mi:'  É Menor do que…',mp:'top:62px;left:30%',h:'menu'}],['Digite 6 e OK',{s:'B2:D4',dl:['É Menor do que',['Menor do que: 6','com: Preenchimento Vermelho Claro'],0],h:'ok'}],['Pronto',{cond:'B2:D4'}]]],
+['Classificar (ordem A→Z)','Dados › Classificar A→Z','Coloca a lista em ordem alfabética ou numérica.','',[
+ ['Clique numa célula da coluna',{t:'Dados',s:'A2',h:'cell:A2',d:[D[0],D[3],D[1],D[2]]}],['Clique em Classificar A→Z',{t:'Dados',s:'A2',b:'Classificar A→Z',h:'btn',d:[D[0],D[3],D[1],D[2]]}],['Pronto: em ordem',{s:'A2'}]]],
+['Filtrar','Dados › Filtro','Coloca setinhas no cabeçalho para mostrar só o que interessa. Atalho: Ctrl+Shift+L.','',[
+ ['Clique no cabeçalho',{t:'Dados',s:'A1',h:'cell:A1'}],['Clique em Filtro',{t:'Dados',s:'A1',b:'Filtro',h:'btn'}],['Use a setinha para escolher',{s:'A1',filter:1,m:['Classificar de A a Z','(Selecionar Tudo)','☑ Ana','☐ Bruno','☑ Carla'],mp:'top:58px;left:8%'}]]],
+['Congelar o cabeçalho','Exibir › Congelar Painéis › Congelar Linha Superior','A primeira linha fica sempre visível quando você rola a planilha.','',[
+ ['Guia Exibir › Congelar Painéis',{t:'Exibir',b:'Congelar Painéis',h:'btn'}],['Congelar Linha Superior',{t:'Exibir',m:['Congelar Painéis','Congelar Linha Superior','Congelar Primeira Coluna'],mi:'Congelar Linha Superior',mp:'top:62px;left:14%',h:'menu'}],['Pronto: linha cinza marca o limite',{freeze:1}]]],
+['Criar gráfico','Inserir › Gráficos','Transforma os números em imagem.','',[
+ ['Selecione nomes e notas',{t:'Inserir',s:'A1:B4'}],['Inserir › Colunas',{t:'Inserir',s:'A1:B4',b:'Colunas',h:'btn'}],['Pronto',{s:'A1:B4',chart:[7,5,9]}]]],
+['Validação de dados','Dados › Validação de Dados','Impede digitar valor errado, como nota acima de 10.','',[
+ ['Selecione as notas',{t:'Dados',s:'B2:C4'}],['Clique em Validação de Dados',{t:'Dados',s:'B2:C4',b:'Validação de Dados',h:'btn'}],['Permitir Decimal entre 0 e 10',{s:'B2:C4',dl:['Validação de Dados',['Permitir: Decimal','Dados: está entre','Mínimo: 0   Máximo: 10'],0],h:'ok'}]]],
+['Remover duplicatas','Dados › Remover Duplicatas','Apaga as linhas repetidas.','',[
+ ['Clique nos dados (Ana repetida)',{t:'Dados',s:'A2',d:[D[0],D[1],D[2],D[1]]}],['Clique em Remover Duplicatas',{t:'Dados',s:'A2',b:'Remover Duplicatas',h:'btn',d:[D[0],D[1],D[2],D[1]]}],['OK: repetida apagada',{d:[D[0],D[1],D[2]]}]]],
+['Localizar e substituir','Ctrl+L (localizar) · Ctrl+U (substituir)','Procura um texto e troca por outro na planilha toda.','',[
+ ['Aperte Ctrl+U',{key:'Ctrl+U'}],['Digite o que procurar e o novo texto',{dl:['Localizar e Substituir',['Localizar: Ana','Substituir por: Ana Souza','Substituir Tudo'],2],h:'dlg'}],['Pronto',{s:'A2',d:[D[0],['Ana Souza','7','8','7,5'],D[2],D[3]]}]]],
+['Inserir comentário','Revisão › Novo Comentário','Deixa um recado na célula sem mudar o valor.','',[
+ ['Clique na célula',{t:'Revisão',s:'D3',h:'cell:D3'}],['Clique em Novo Comentário',{t:'Revisão',s:'D3',b:'Novo Comentário',h:'btn'}],['Pronto: triângulo vermelho',{s:'D3',comment:'D3',note:['top:58%;left:56%','Recuperação dia 05/12']}]]],
+['Nova planilha (aba) e renomear','Botão ＋ ao lado das abas','Cria outra planilha no mesmo arquivo. Duplo clique na aba para renomear.','Botão direito na aba: excluir, mover ou mudar a cor.',[
+ ['Clique no ＋',{h:'plus'}],['Nova aba criada',{sheets:['Planilha1','Planilha2'],sheetOn:1}],['Duplo clique e digite o nome',{sheets:['Planilha1','2º Bimestre'],sheetOn:1,h:'sheet'}]]],
+['Proteger a planilha','Revisão › Proteger Planilha','Impede que outras pessoas mudem as células.','',[
+ ['Guia Revisão',{t:'Revisão',h:'tab'}],['Clique em Proteger Planilha',{t:'Revisão',b:'Proteger Planilha',h:'btn'}],['Senha (opcional) e OK',{dl:['Proteger Planilha',['Senha: ••••','Selecionar células desbloqueadas'],1],h:'ok'}]]],
+['Imprimir','Arquivo › Imprimir · Ctrl+P','Imprime a planilha. Use “Ajustar em uma página” para não cortar.','',[
+ ['Aperte Ctrl+P',{key:'Ctrl+P'}],['Ajustar Planilha em Uma Página',{dl:['Imprimir',['Orientação: Paisagem','Ajustar Planilha em Uma Página','Impressora: Laboratório'],1],h:'dlg'}],['Clique em Imprimir',{dl:['Imprimir',['Orientação: Paisagem','Ajustar Planilha em Uma Página','Impressora: Laboratório'],1],h:'ok'}]]],
+['Salvar','Ctrl+B · Arquivo › Salvar','Grava o arquivo. No Excel em português o atalho é Ctrl+B.','',[
+ ['Aperte Ctrl+B',{key:'Ctrl+B'}],['Ou: Arquivo › Salvar',{t:'Arquivo',b:'Salvar',h:'btn'}]]]];
+
+/* exemplos visuais das fórmulas: tela = {d, fx, at, rg, v} */
+const G=[
+['Somar','Cálculos','=A1+B1','Soma células.','=B2+C2',{d:[['Item','Manhã','Tarde','Total'],['Caneta','10','4',''],['Caderno','4','3',''],['Régua','6','2','']],fx:'=B2+C2',at:'D2',rg:'B2:C2',v:'14'}],
+['Subtrair','Cálculos','=A1-B1','Diferença entre dois valores.','Saldo: =B2-C2',{d:[['Mês','Entrada','Saída','Saldo'],['Jan','500','320','']],fx:'=B2-C2',at:'D2',rg:'B2:C2',v:'180'}],
+['Multiplicar','Cálculos','=A1*B1','Multiplica. O sinal é o asterisco *.','Total: =B2*C2',{d:DM,fx:'=B2*C2',at:'D2',rg:'B2:C2',v:'25,00'}],
+['Dividir','Cálculos','=A1/B1','Divide. Dividir por zero ou célula vazia dá #DIV/0!.','=B2/C2',{d:[['Conta','Valor','Pessoas','Cada um'],['Pizza','90','3','']],fx:'=B2/C2',at:'D2',rg:'B2:C2',v:'30'}],
+['Potência','Cálculos','=A1^2','Eleva a um expoente.','=B2^2',{d:[['Lado','Medida','','Área'],['Quadrado','4','','']],fx:'=B2^2',at:'D2',rg:'B2',v:'16'}],
+['Média com conta','Cálculos','=(A1+B1+C1)/3','Soma tudo entre parênteses e divide pela quantidade.','=(B2+C2)/2',{d:D,fx:'=(B2+C2)/2',at:'D2',rg:'B2:C2',v:'7,5'}],
+['Ordem das operações','Cálculos','( )  →  ^  →  * /  →  + -','Primeiro parênteses, depois potência, multiplicação e divisão, por último soma e subtração.','=2+3*4 dá 14; =(2+3)*4 dá 20',{d:[['Conta','Resultado'],['=2+3*4','14'],['=(2+3)*4','20']],fx:'=(2+3)*4',at:'B3',v:'20'}],
+['Porcentagem de um valor','Cálculos','=valor*porcentagem','Quanto é X% de um valor.','15% de 200: =B2*C2',{d:[['Item','Valor','%','Parte'],['Venda','200','15%','']],fx:'=B2*C2',at:'D2',rg:'B2:C2',v:'30'}],
+['Desconto','Cálculos','=valor*(1-desconto)','Preço com desconto.','=B2*(1-C2)',{d:[['Item','Preço','Desc.','Final'],['Tênis','200','10%','']],fx:'=B2*(1-C2)',at:'D2',rg:'B2:C2',v:'180'}],
+['Acréscimo','Cálculos','=valor*(1+aumento)','Preço com aumento.','=B2*(1+C2)',{d:[['Item','Preço','Aum.','Final'],['Remédio','40','5%','']],fx:'=B2*(1+C2)',at:'D2',rg:'B2:C2',v:'42'}],
+['Variação percentual','Cálculos','=(novo-antigo)/antigo','Quanto subiu ou caiu, em %. Formate como %.','=(C2-B2)/B2',{d:[['Item','2025','2026','Variação'],['Estoque','200','250','']],fx:'=(C2-B2)/B2',at:'D2',rg:'B2:C2',v:'25%'}],
+['Valor fixo com $','Cálculos','=B2*$E$1','O $ trava a célula: ela não muda ao copiar a fórmula. Tecla F4 coloca o $.','=B2*$E$1',{d:[['Item','Preço','','Com taxa','10%'],['Caneta','2','','',''],['Lápis','1','','','']],fx:'=B2*$E$1',at:'D2',rg:'E1',v:'0,2'}],
+['Juntar texto','Cálculos','=A2&" "&B2','Junta textos com o &.','=A2&" "&B2',{d:[['Nome','Sobrenome','','Completo'],['Ana','Souza','','']],fx:'=A2&" "&B2',at:'D2',rg:'A2:B2',v:'Ana Souza'}],
+['SOMA','Matemática','=SOMA(núm1;[núm2];…)','Soma números ou um intervalo inteiro. Atalho: Alt+=.','=SOMA(B2:B4)',{d:[['Item','Qtd'],['Caneta','10'],['Caderno','4'],['Régua','6'],['Total','']],fx:'=SOMA(B2:B4)',at:'B5',rg:'B2:B4',v:'20'}],
+['SOMASE','Matemática','=SOMASE(intervalo;critério;[soma])','Soma só o que atende a uma condição.','=SOMASE(A2:A4;"Ana";B2:B4)',{d:[['Vendedor','Venda','','Ana'],['Ana','100','',''],['Bruno','80','',''],['Ana','50','','']],fx:'=SOMASE(A2:A4;"Ana";B2:B4)',at:'D2',rg:'A2:B4',v:'150'}],
+['SOMASES','Matemática','=SOMASES(soma;intervalo1;critério1;…)','Soma com várias condições.',''],
+['SUBTOTAL','Matemática','=SUBTOTAL(9;intervalo)','Soma (9) ou média (1) só das linhas que aparecem no filtro.',''],
+['PRODUTO','Matemática','=PRODUTO(núm1;[núm2];…)','Multiplica todos os valores.',''],
+['SOMARPRODUTO','Matemática','=SOMARPRODUTO(matriz1;matriz2)','Multiplica linha a linha e soma tudo: quantidade × preço de uma vez.','=SOMARPRODUTO(B2:B4;C2:C4)',{d:[...DM.slice(0,4),['Total','','','']],fx:'=SOMARPRODUTO(B2:B4;C2:C4)',at:'D5',rg:'B2:C4',v:'115,00'}],
+['ARRED','Matemática','=ARRED(número;casas)','Arredonda de verdade para as casas indicadas.','=ARRED(D2;1)',{d:[['Aluno','','','Média','Arred.'],['Carla','','','9,25','']],fx:'=ARRED(D2;1)',at:'E2',rg:'D2',v:'9,3'}],
+['ARREDONDAR.PARA.CIMA','Matemática','=ARREDONDAR.PARA.CIMA(número;casas)','Arredonda sempre para cima.',''],
+['ARREDONDAR.PARA.BAIXO','Matemática','=ARREDONDAR.PARA.BAIXO(número;casas)','Arredonda sempre para baixo.',''],
+['TRUNCAR','Matemática','=TRUNCAR(número;[casas])','Corta as casas sem arredondar.',''],
+['INT','Matemática','=INT(número)','Arredonda para baixo até o inteiro.','=INT(7,9) dá 7'],
+['MOD','Matemática','=MOD(número;divisor)','Resto da divisão. Mostra se é par ou ímpar.','=MOD(10;3) dá 1'],
+['POTÊNCIA','Matemática','=POTÊNCIA(número;expoente)','O mesmo que ^.',''],
+['RAIZ','Matemática','=RAIZ(número)','Raiz quadrada.','=RAIZ(81) dá 9'],
+['ABS','Matemática','=ABS(número)','Tira o sinal de negativo.',''],
+['ALEATÓRIOENTRE','Matemática','=ALEATÓRIOENTRE(inferior;superior)','Sorteia um número inteiro.',''],
+['MÉDIA','Estatística','=MÉDIA(núm1;[núm2];…)','Média aritmética. Ignora células vazias.','=MÉDIA(B2:C2)',{d:D,fx:'=MÉDIA(B2:C2)',at:'D2',rg:'B2:C2',v:'7,5'}],
+['MÁXIMO','Estatística','=MÁXIMO(intervalo)','Maior valor.','=MÁXIMO(D2:D4)',{d:[...D.slice(0,4),['Maior','','','']],fx:'=MÁXIMO(D2:D4)',at:'D5',rg:'D2:D4',v:'9,25'}],
+['MÍNIMO','Estatística','=MÍNIMO(intervalo)','Menor valor.','=MÍNIMO(D2:D4)',{d:[...D.slice(0,4),['Menor','','','']],fx:'=MÍNIMO(D2:D4)',at:'D5',rg:'D2:D4',v:'5,5'}],
+['CONT.SE','Estatística','=CONT.SE(intervalo;critério)','Conta quantas células atendem a uma condição.','Aprovados: =CONT.SE(D2:D4;">=6")',{d:[...D.slice(0,4),['Aprov.','','','']],fx:'=CONT.SE(D2:D4;">=6")',at:'D5',rg:'D2:D4',v:'2'}],
+['CONT.VALORES','Estatística','=CONT.VALORES(intervalo)','Conta células preenchidas.','Quantos alunos: =CONT.VALORES(A2:A4)',{d:[...D.slice(0,4),['Alunos','','','']],fx:'=CONT.VALORES(A2:A4)',at:'D5',rg:'A2:A4',v:'3'}],
+['MÉDIASE','Estatística','=MÉDIASE(intervalo;critério;[média])','Média só do que atende a uma condição.',''],
+['MED','Estatística','=MED(intervalo)','Mediana: o valor do meio.',''],
+['MODO','Estatística','=MODO(intervalo)','O valor que mais se repete.',''],
+['MAIOR','Estatística','=MAIOR(intervalo;k)','O k-ésimo maior valor.','2ª maior: =MAIOR(D2:D9;2)'],
+['MENOR','Estatística','=MENOR(intervalo;k)','O k-ésimo menor valor.',''],
+['CONT.NÚM','Estatística','=CONT.NÚM(intervalo)','Conta células com número.',''],
+['CONTAR.VAZIO','Estatística','=CONTAR.VAZIO(intervalo)','Conta células vazias.','Quantas notas faltam lançar.'],
+['CONT.SES','Estatística','=CONT.SES(intervalo1;critério1;…)','Conta com várias condições.',''],
+['SE','Lógica','=SE(teste;se_verdadeiro;se_falso)','Testa uma condição e escolhe o resultado.','=SE(D2>=6;"Aprovado";"Recuperação")',{d:[['Aluno','','','Média','Situação'],['Ana','','','7,5',''],['Bruno','','','5,5','']],fx:'=SE(D2>=6;"Aprovado";"Recuperação")',at:'E2',rg:'D2',v:'Aprovado'}],
+['SES','Lógica','=SES(teste1;valor1;teste2;valor2;…)','Vários testes em sequência. Excel 2019 ou mais novo.','=SES(D2>=9;"Ótimo";D2>=6;"Bom";VERDADEIRO;"Recuperação")'],
+['E','Lógica','=E(teste1;teste2;…)','Verdadeiro só se todos forem verdadeiros.','=E(D2>=6;E2>=75%)'],
+['OU','Lógica','=OU(teste1;teste2;…)','Verdadeiro se pelo menos um for.',''],
+['NÃO','Lógica','=NÃO(teste)','Inverte verdadeiro e falso.',''],
+['SEERRO','Lógica','=SEERRO(valor;se_erro)','Troca um erro por outro resultado.','=SEERRO(B2/C2;0)'],
+['CONCAT','Texto','=CONCAT(texto1;texto2;…)','Junta textos.','=CONCAT(A2;" ";B2)'],
+['MAIÚSCULA','Texto','=MAIÚSCULA(texto)','Tudo em maiúsculas.','=MAIÚSCULA(A2)',{d:[['Nome','','','Maiúsc.'],['ana souza','','','']],fx:'=MAIÚSCULA(A2)',at:'D2',rg:'A2',v:'ANA SOUZA'}],
+['PRI.MAIÚSCULA','Texto','=PRI.MAIÚSCULA(texto)','Primeira letra de cada palavra maiúscula.','"ana souza" → "Ana Souza"'],
+['MINÚSCULA','Texto','=MINÚSCULA(texto)','Tudo em minúsculas.',''],
+['ESQUERDA','Texto','=ESQUERDA(texto;[núm])','Pega o começo do texto.',''],
+['DIREITA','Texto','=DIREITA(texto;[núm])','Pega o final do texto.',''],
+['EXT.TEXTO','Texto','=EXT.TEXTO(texto;início;núm)','Pega um trecho do meio.','=EXT.TEXTO("SP-1234";4;4) dá 1234'],
+['NÚM.CARACT','Texto','=NÚM.CARACT(texto)','Conta os caracteres.',''],
+['ARRUMAR','Texto','=ARRUMAR(texto)','Tira espaços sobrando.',''],
+['SUBSTITUIR','Texto','=SUBSTITUIR(texto;antigo;novo)','Troca um trecho por outro.',''],
+['TEXTO','Texto','=TEXTO(valor;"formato")','Número ou data como texto.','=TEXTO(HOJE();"dd/mm/aaaa")'],
+['HOJE','Data e hora','=HOJE()','Data de hoje; atualiza sozinha.','=HOJE()',{d:[['Hoje','','','']],fx:'=HOJE()',at:'B1',v:'27/11/2026'}],
+['Dias entre datas','Data e hora','=data_final-data_inicial','Datas são números: a subtração dá os dias.','=B2-A2',{d:[['Fabricação','Validade','','Dias'],['01/11/2026','30/11/2026','','']],fx:'=B2-A2',at:'D2',rg:'A2:B2',v:'29'}],
+['AGORA','Data e hora','=AGORA()','Data e hora atuais.',''],
+['DIA · MÊS · ANO','Data e hora','=DIA(data) =MÊS(data) =ANO(data)','Separam o dia, o mês ou o ano.',''],
+['DATA','Data e hora','=DATA(ano;mês;dia)','Monta uma data.','=DATA(2026;11;27)'],
+['DIATRABALHOTOTAL','Data e hora','=DIATRABALHOTOTAL(início;fim)','Conta só dias úteis.',''],
+['DATADIF','Data e hora','=DATADIF(início;fim;"Y")','Diferença em anos ("Y"), meses ("M") ou dias ("D").','Idade: =DATADIF(B2;HOJE();"Y")'],
+['PROCV','Pesquisa','=PROCV(valor;tabela;nº_coluna;FALSO)','Procura na 1ª coluna e traz o dado de outra coluna da mesma linha.','=PROCV("Bruno";A2:D4;4;FALSO)',{d:[...D.slice(0,4),['Bruno','','','']],fx:'=PROCV(A5;A2:D4;4;FALSO)',at:'D5',rg:'A2:D4',v:'5,5'}],
+['PROCX','Pesquisa','=PROCX(valor;onde_procurar;o_que_trazer)','Versão nova do PROCV. Excel 2021/365.','=PROCX("Ana";A2:A9;D2:D9)'],
+['PROCH','Pesquisa','=PROCH(valor;tabela;nº_linha;FALSO)','Como o PROCV, mas na horizontal.',''],
+['ÍNDICE + CORRESP','Pesquisa','=ÍNDICE(coluna;CORRESP(valor;busca;0))','Busca em qualquer direção.',''],
+['FILTRO','Pesquisa','=FILTRO(dados;condição)','Mostra só as linhas da condição. Excel 2021/365.','=FILTRO(A2:D9;D2:D9<6)'],
+['Pasta de trabalho','Conceitos','','O arquivo do Excel (.xlsx), com uma ou mais planilhas.',''],
+['Célula','Conceitos','C5','Cruzamento de coluna com linha. O nome é o endereço: coluna + linha.','',{d:D,s:'C3',nb:'C3',noRes:1}],
+['Intervalo','Conceitos','A1:B5','Grupo de células. Os dois-pontos querem dizer “até”.','',{d:D,s:'B2:C4',nb:'B2:C4',noRes:1}],
+['Fórmula','Conceitos','=…','Conta escrita na célula. Sempre começa com =.',''],
+['Função','Conceitos','=NOME(argumentos)','Fórmula pronta, como SOMA e MÉDIA.',''],
+['Referência absoluta','Conceitos','$A$1','Não muda quando a fórmula é copiada.',''],
+['Ctrl+C · Ctrl+V · Ctrl+X','Atalhos','','Copiar, colar e recortar.',''],
+['Ctrl+Z · Ctrl+Y','Atalhos','','Desfazer e refazer.',''],
+['Ctrl+B','Atalhos','','Salvar (Excel em português).',''],
+['Ctrl+N · Ctrl+I · Ctrl+S','Atalhos','','Negrito, itálico, sublinhado (Excel em português).',''],
+['Ctrl+T','Atalhos','','Selecionar tudo (Excel em português).',''],
+['Ctrl+1','Atalhos','','Formatar Células.',''],
+['Ctrl + +  ·  Ctrl + −','Atalhos','','Inserir / excluir linhas, colunas ou células.',''],
+['F2','Atalhos','','Editar a célula.',''],
+['F4','Atalhos','','Coloca e tira o $ na referência.',''],
+['Alt+=','Atalhos','','AutoSoma.',''],
+['Alt+Enter','Atalhos','','Nova linha dentro da célula.',''],
+['####','Erros','','Coluna estreita demais. Aumente a largura.',''],
+['#DIV/0!','Erros','','Divisão por zero ou por célula vazia.','',{d:[['Valor','Pessoas','','Cada um'],['90','','','']],fx:'=A2/B2',at:'D2',rg:'A2:B2',v:'#DIV/0!'}],
+['#N/D','Erros','','Valor não encontrado (comum no PROCV).',''],
+['#NOME?','Erros','','Nome de função errado ou texto sem aspas.',''],
+['#VALOR!','Erros','','Conta com tipo errado, como somar texto.',''],
+['#REF!','Erros','','A fórmula aponta para uma célula que foi excluída.','']];
+
+const ALL=[...H.map(h=>({how:1,n:h[0],c:'Como fazer',s:h[1],d:h[2],e:h[3],st:h[4]})),...G.map(g=>({n:g[0],c:g[1],s:g[2],d:g[3],e:g[4],v:g[5]}))];
+const cats=['Todos',...new Set(ALL.map(x=>x.c))];
+let cat='Todos';
+const tabs=document.getElementById('tabs'),gl=document.getElementById('gl'),q=document.getElementById('q'),count=document.getElementById('count'),nb=document.getElementById('nb');
+tabs.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c==='Todos'}">${esc(c)}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+q.addEventListener('input',render);
+function card(x){
+  const ex=x.e?`<p class="ex">${x.how?'Dica: ':'Exemplo: '}${/^=/.test(x.e)?`<code>${esc(x.e)}</code>`:esc(x.e)}</p>`:'';
+  if(x.how)return `<article class="term how"><span class="cat">Passo a passo</span><h2>${esc(x.n)}</h2><code class="syn">${esc(x.s)}</code><p>${esc(x.d)}</p>
+    <div class="flow">${x.st.map((s,i)=>(i?ARR:'')+`<figure class="st"><figcaption><b>${i+1}</b><span>${esc(s[0])}</span></figcaption>${mock(s[1])}</figure>`).join('')}</div>${ex}</article>`;
+  return `<article class="term"><span class="cat">${esc(x.c)}</span><h2>${esc(x.n)}</h2>${x.s?`<code class="syn">${esc(x.s)}</code>`:''}<p>${esc(x.d)}</p>${x.v?`<div class="vis">${mock(x.v)}</div>`:''}${ex}</article>`}
+function render(){const t=norm(q.value.trim());
+  const list=ALL.filter(x=>(cat==='Todos'||x.c===cat)&&(!t||norm([x.n,x.c,x.s,x.d,x.e].join(' ')).includes(t)));
+  count.textContent=`${list.length} de ${ALL.length} itens`;nb.textContent=`${list.length} itens`;
+  gl.innerHTML=list.length?list.map(card).join(''):'<div class="empty">Nada encontrado. Tente “soma”, “linha” ou “tabela”.</div>'}
+render();
+}
+</script>
+</body>
+</html>
