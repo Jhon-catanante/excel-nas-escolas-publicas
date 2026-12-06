@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prova · Excel na Prática</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='20' y='4' width='42' height='56' rx='7' fill='%2321a366'/%3E%3Crect x='2' y='12' width='40' height='40' rx='7' fill='%230b4d29'/%3E%3Ctext x='22' y='43' font-family='Arial,sans-serif' font-weight='900' font-size='31' fill='%23fff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--g:#107c41;--g2:#0b5c30;--pale:#e3f1e8;--line:#cfe0d5;--ink:#14211a;--mute:#55665c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f3f8f5;color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+header{background:var(--g);color:#fff;position:sticky;top:0;z-index:5}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;gap:12px;padding:14px 0}
+.logo{flex:none;width:40px;height:38px;position:relative}
+.logo::before{content:"";position:absolute;left:12px;top:0;right:0;bottom:0;border-radius:5px;background:#21a366 repeating-linear-gradient(transparent 0 8px,#ffffff66 8px 9.5px)}
+.logo b{position:absolute;left:0;top:4px;width:30px;height:30px;border-radius:5px;background:#0b4d29;color:#fff;font:800 21px/30px Figtree;text-align:center}
+h1{margin:0;font-size:24px;font-weight:800;line-height:1.1}
+.prog{margin-left:auto;font-weight:700;background:#0b4d29;border-radius:999px;padding:4px 12px;font-size:14px;white-space:nowrap}
+nav{display:flex;gap:2px}
+nav a{color:#e8f6ee;text-decoration:none;padding:10px 14px;border-radius:8px 8px 0 0;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a.on{background:#f3f8f5;color:var(--g2)}
+main{padding:20px 0 48px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+label.f{display:block;font-weight:700;margin-bottom:6px}
+input,select{width:100%;font:16px Figtree,sans-serif;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px;min-height:48px;background:#fff}
+input:focus,select:focus,button:focus-visible,.q label:focus-within{outline:3px solid #ffd23f;outline-offset:1px}
+.q legend{font-weight:700;padding:0;margin-bottom:8px;display:flex;gap:8px}
+.q legend span{flex:none;width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:14px}
+.q fieldset{border:0;margin:0;padding:0}
+.q label{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin-top:6px;min-height:46px;cursor:pointer}
+.q label:has(input:checked){border-color:var(--g);background:var(--pale)}
+.q input{width:20px;min-height:0;height:20px;flex:none;accent-color:var(--g)}
+.q.ok{border-color:var(--g)}.q.no{border-color:#c0392b}
+.q label.right{border-color:var(--g);background:#dff2e6}
+.q label.wrong{border-color:#c0392b;background:#fde2df}
+.fb{margin-top:8px;font-size:14.5px}
+code{font-family:"IBM Plex Mono",monospace;background:#eef3f0;padding:1px 5px;border-radius:4px;font-size:.92em}
+.send{width:100%;font:800 17px Figtree;background:var(--g);color:#fff;border:0;border-radius:10px;min-height:54px;cursor:pointer}
+.send:disabled{opacity:.6;cursor:wait}
+.err{color:#a3281b;font-size:14px;margin-top:6px;min-height:1em}
+.res{text-align:center}
+.res .n{font-size:64px;font-weight:800;color:var(--g2);line-height:1}
+.hint{color:var(--mute);font-size:14px}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><div class="logo" aria-hidden="true"><b>J</b></div><h1>Prova de Excel</h1><span class="prog" id="prog">0/0</span></div>
+  <nav><a href="/">Glossário</a><a href="/presenca.html">Presença</a><a href="/prova.html" class="on">Prova</a></nav>
+</div></header>
+<main><div class="wrap">
+  <div class="card res" id="res" hidden></div>
+  <form id="f" novalidate>
+    <div class="card">
+      <div class="row">
+        <div><label class="f" for="nome">Nome completo</label><input id="nome" autocomplete="name" maxlength="120"><div class="err" id="e-nome"></div></div>
+        <div><label class="f" for="turma">Turma</label><select id="turma"><option value="">Escolha</option><option>Farmácia</option><option>Logística</option><option>Desenvolvimento de Sistemas</option></select><div class="err" id="e-turma"></div></div>
+      </div>
+      <p class="hint" style="margin:8px 0 0">Responda todas as questões. Você só pode enviar uma vez.</p>
+    </div>
+    <div id="qs"></div>
+    <button class="send" id="send">Enviar prova</button>
+    <div class="err" id="e-send" aria-live="polite"></div>
+  </form>
+</div></main>
+<script>
+{
+const URL_='https://rlgavrcaurckkoekyjxh.supabase.co/rest/v1/excel_prova',KEY='sb_publishable_Qhu7BE2U-uku5FKcTTqcZg_dMsHPwE3';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+/* [id, pergunta, [certa, erradas...], explicação] — a primeira opção é a correta; a ordem é embaralhada na tela */
+const Q=[
+['celula','O cruzamento de uma coluna com uma linha se chama:',['Célula','Planilha','Intervalo','Pasta de trabalho'],'Cada célula tem um endereço, como C5.'],
+['endereco','Qual é o endereço da célula na coluna D, linha 7?',['D7','7D','D-7','Linha 7'],'Primeiro a letra da coluna, depois o número da linha.'],
+['caixanome','Onde aparece o endereço da célula selecionada?',['Na Caixa de Nome','Na barra de status','Na Faixa de Opções','Na aba da planilha'],'A Caixa de Nome fica à esquerda da barra de fórmulas.'],
+['barra','Onde você vê a fórmula que está dentro de uma célula?',['Na barra de fórmulas','Na própria célula','Na barra de status','No nome da aba'],'A célula mostra o resultado; a barra de fórmulas mostra a conta.'],
+['igual','Toda fórmula no Excel começa com:',['`=`','`+`','`fx`','`#`'],'Sem o sinal de igual, o Excel entende como texto.'],
+['mult','Qual símbolo faz a multiplicação?',['`*`','`x`','`.`','`^`'],'O asterisco multiplica; o `^` é potência.'],
+['div','Qual símbolo faz a divisão?',['`/`','`:`','`÷`','`\\`'],'A barra `/` divide.'],
+['ordem1','Quanto dá `=10-2*3`?',['4','24','14','2'],'Multiplica primeiro: 2×3 = 6; depois 10 − 6 = 4.'],
+['ordem2','Quanto dá `=(2+3)*4`?',['20','14','24','9'],'Os parênteses vêm primeiro: 5 × 4 = 20.'],
+['media','Qual fórmula calcula a média das notas de B2 até E2?',['`=(B2+C2+D2+E2)/4`','`=B2+C2+D2+E2/4`','`=B2:E2/4`','`=(B2+E2)/4`'],'Os parênteses fazem somar tudo antes de dividir. `=MÉDIA(B2:E2)` também funciona.'],
+['mediafunc','O que a função `=MÉDIA(B2:E2)` faz?',['Soma as notas e divide pela quantidade','Só soma as notas','Só divide por 4','Mostra a maior nota'],'A função MÉDIA já soma e já divide sozinha.'],
+['mediadupla','Um aluno escreveu `=MÉDIA(B2:E2)/4`. O que acontece?',['O resultado fica errado: divide duas vezes','Funciona normalmente','Dá erro #NOME?','Mostra a soma'],'MÉDIA já divide; o /4 divide de novo.'],
+['intervalo','O que `B2:E2` significa?',['De B2 até E2','B2 e E2 apenas','B2 dividido por E2','B2 vezes E2'],'Os dois-pontos querem dizer “até”.'],
+['soma','Qual destas soma de B2 até E2 usando função?',['`=SOMA(B2:E2)`','`=SOMA(B2+E2)`','`=B2:E2`','`=SOMA B2 E2`'],'Na função, use o intervalo com dois-pontos.'],
+['virgula','No Excel em português, um aluno digitou a nota `6.5` com ponto. O que acontece?',['Vira texto e não entra na conta','Funciona igual a 6,5','Vira 65','Vira uma data'],'O separador decimal é a vírgula. Texto fica alinhado à esquerda.'],
+['alca','A alça de preenchimento (quadradinho no canto) serve para:',['Copiar a fórmula para outras células, ajustando os endereços','Apagar a célula','Mudar a cor','Mover a planilha'],'Arraste ou dê duplo clique no quadradinho.'],
+['relativa','A célula F2 tem `=B2+C2`. Arrastando a alça até F3, a fórmula em F3 fica:',['`=B3+C3`','`=B2+C2`','`=B3+C2`','`=F2+F3`'],'O Excel ajusta a linha sozinho: é a referência relativa.'],
+['cursor','Para arrastar a alça, o cursor precisa virar:',['Uma cruz preta fina (+)','Uma cruz branca grossa','Setas de 4 pontas','Uma mãozinha'],'Setas de 4 pontas movem a célula; a cruz branca seleciona.'],
+['se','Com a média 5,5 em G2, o que mostra `=SE(G2>=6;"Aprovado";"Reprovado")`?',['Reprovado','Aprovado','5,5','#VALOR!'],'5,5 não é maior ou igual a 6, então vale a terceira parte.'],
+['separador','No Excel em português, as partes de uma função são separadas por:',['Ponto e vírgula `;`','Vírgula `,`','Ponto `.`','Dois-pontos `:`'],'Exemplo: `=SE(G2>=6;"Aprovado";"Reprovado")`.'],
+['aspas','Na função SE, as palavras Aprovado e Reprovado precisam estar:',['Entre aspas','Entre parênteses','Em negrito','Sem nada'],'Sem aspas o Excel acha que é nome de função e dá #NOME?.'],
+['condicional','Para as médias abaixo de 6 ficarem vermelhas sozinhas, você usa:',['Formatação Condicional','Cor de Preenchimento','Mesclar e Centralizar','Classificar'],'A cor muda sozinha quando a nota muda.'],
+['limpar','A formatação condicional deixou todas as médias vermelhas. O que fazer?',['Limpar Regras e criar a regra de novo','Apagar as notas','Fechar o Excel','Pintar de branco por cima'],'As regras se empilham: primeiro limpa, depois refaz.'],
+['casas','Você diminuiu as casas decimais e 7,625 virou 7,63. O valor da célula mudou?',['Não, só a aparência mudou','Sim, virou 7,63 de verdade','Sim, virou 7','Sim, virou texto'],'Clique na célula e veja na barra de fórmulas: o valor continua o mesmo.'],
+['bordas','Para as linhas da tabela aparecerem na impressão, você usa:',['Bordas › Todas as Bordas','Cor da Fonte','Negrito','Quebrar Texto'],'As linhas cinza da tela não saem na impressão.'],
+['hashtag','A célula mostra `####`. O que fazer?',['Aumentar a largura da coluna','Apagar a fórmula','Trocar a cor','Salvar o arquivo'],'Duplo clique na divisa entre as letras das colunas.'],
+['desfazer','Qual atalho desfaz o último passo?',['Ctrl+Z','Ctrl+B','Ctrl+N','Ctrl+P'],'Ctrl+Y refaz.'],
+['circular','Em G2 alguém escreveu `=MÉDIA(G2:G5)`. Isso causa:',['Referência circular: a fórmula usa a própria célula','A média da turma correta','Erro #DIV/0!','Nada, funciona normal'],'A média do aluno usa as notas da linha: `=MÉDIA(B2:E2)`.'],
+['selecionar','Antes de clicar em um botão de formatação, você precisa:',['Selecionar as células','Salvar o arquivo','Apagar a fórmula','Mudar de aba'],'Regra de ouro: primeiro seleciona, depois clica.'],
+['divzero','O que significa o erro `#DIV/0!`?',['Divisão por zero ou por célula vazia','Coluna estreita','Nome de função errado','Texto sem aspas'],'Confira se o divisor está preenchido.']];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const order=shuf(Q.map((_,i)=>i));
+const qs=document.getElementById('qs'),prog=document.getElementById('prog');
+qs.innerHTML=order.map((qi,n)=>{const q=Q[qi];const opts=shuf(q[2].map((t,k)=>({t,k})));
+  return `<div class="card q" id="q-${q[0]}"><fieldset><legend><span>${n+1}</span><div>${fmt(q[1])}</div></legend>${opts.map(o=>`<label><input type="radio" name="${q[0]}" value="${o.k}"> <span>${fmt(o.t)}</span></label>`).join('')}<div class="fb" aria-live="polite"></div></fieldset></div>`}).join('');
+const upd=()=>{prog.textContent=qs.querySelectorAll('input:checked').length+'/'+Q.length};upd();
+qs.addEventListener('change',upd);
+const err=(id,m)=>document.getElementById('e-'+id).textContent=m;
+['nome','turma'].forEach(id=>document.getElementById(id).addEventListener('input',()=>err(id,'')));
+let sent=false;
+const f=document.getElementById('f'),send=document.getElementById('send');
+f.addEventListener('submit',async e=>{e.preventDefault();if(sent)return;
+  const nome=document.getElementById('nome').value.trim().replace(/\s+/g,' '),turma=document.getElementById('turma').value;
+  let ok=true;
+  if(nome.split(' ').length<2||nome.length<5){err('nome','Digite seu nome e sobrenome.');ok=false}
+  if(!turma){err('turma','Escolha sua turma.');ok=false}
+  const faltando=Q.filter(q=>!f.querySelector(`input[name="${q[0]}"]:checked`));
+  if(faltando.length){err('send',`Faltam ${faltando.length} questões. A primeira está marcada.`);document.getElementById('q-'+faltando[0][0]).scrollIntoView({behavior:'smooth',block:'center'});ok=false}
+  if(!ok){if(!nome||!turma)window.scrollTo({top:0,behavior:'smooth'});return}
+  const respostas={};let acertos=0;
+  Q.forEach(q=>{const v=+f.querySelector(`input[name="${q[0]}"]:checked`).value;const certo=v===0;respostas[q[0]]={escolha:q[2][v],certo};if(certo)acertos++});
+  const nota=Math.round(acertos/Q.length*100)/10;
+  send.disabled=true;send.textContent='Enviando…';err('send','');
+  try{
+    const r=await fetch(URL_,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({nome,turma,acertos,total:Q.length,nota,respostas})});
+    if(!r.ok)throw new Error(r.status);
+  }catch(x){err('send','Não foi possível enviar. Confira a internet e clique de novo.');send.disabled=false;send.textContent='Enviar prova';return}
+  sent=true;send.hidden=true;
+  f.querySelectorAll('input,select').forEach(i=>i.disabled=true);
+  Q.forEach(q=>{const box=document.getElementById('q-'+q[0]),v=+f.querySelector(`input[name="${q[0]}"]:checked`).value;
+    box.classList.add(v===0?'ok':'no');
+    box.querySelectorAll('label').forEach(l=>{const k=+l.querySelector('input').value;if(k===0)l.classList.add('right');else if(k===v)l.classList.add('wrong')});
+    box.querySelector('.fb').innerHTML=(v===0?'<b>Certo.</b> ':'<b>Resposta certa:</b> '+fmt(q[2][0])+'. ')+fmt(q[3])});
+  const res=document.getElementById('res');res.hidden=false;
+  res.innerHTML=`<div class="n">${nota.toLocaleString('pt-BR',{minimumFractionDigits:1})}</div><p style="margin:6px 0 0"><b>${acertos} de ${Q.length}</b> acertos · prova enviada</p><p class="hint">${esc(nome)} · ${esc(turma)} · ${new Date().toLocaleString('pt-BR')}</p><p class="hint">Role a página para ver a correção de cada questão.</p>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presença · Excel na Prática</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='20' y='4' width='42' height='56' rx='7' fill='%2321a366'/%3E%3Crect x='2' y='12' width='40' height='40' rx='7' fill='%230b4d29'/%3E%3Ctext x='22' y='43' font-family='Arial,sans-serif' font-weight='900' font-size='31' fill='%23fff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--g:#107c41;--g2:#0b5c30;--pale:#e3f1e8;--line:#cfe0d5;--ink:#14211a;--mute:#55665c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f3f8f5;color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+header{background:var(--g);color:#fff}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;gap:12px;padding:14px 0}
+.logo{flex:none;width:40px;height:38px;position:relative}
+.logo::before{content:"";position:absolute;left:12px;top:0;right:0;bottom:0;border-radius:5px;background:#21a366 repeating-linear-gradient(transparent 0 8px,#ffffff66 8px 9.5px)}
+.logo b{position:absolute;left:0;top:4px;width:30px;height:30px;border-radius:5px;background:#0b4d29;color:#fff;font:800 21px/30px Figtree;text-align:center}
+h1{margin:0;font-size:24px;font-weight:800;line-height:1.1}
+nav{display:flex;gap:2px}
+nav a{color:#e8f6ee;text-decoration:none;padding:10px 14px;border-radius:8px 8px 0 0;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a.on{background:#f3f8f5;color:var(--g2)}
+main{padding:24px 0 48px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+label{display:block;font-weight:700;margin:16px 0 6px}
+label:first-child{margin-top:0}
+input,select,textarea{width:100%;font:16px Figtree,sans-serif;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px;min-height:48px;background:#fff}
+textarea{min-height:100px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #ffd23f;outline-offset:1px}
+.stars{display:flex;gap:6px}
+.stars button{flex:1;font:800 20px Figtree;border:1px solid var(--line);background:#fff;border-radius:8px;min-height:48px;cursor:pointer;color:var(--mute)}
+.stars button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.send{margin-top:20px;width:100%;font:800 17px Figtree;background:var(--g);color:#fff;border:0;border-radius:10px;min-height:52px;cursor:pointer}
+.send:disabled{opacity:.6;cursor:wait}
+.err{color:#a3281b;font-size:14px;margin-top:6px;min-height:1em}
+.ok{text-align:center;padding:30px 10px}
+.ok b{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:var(--g);color:#fff;font-size:32px}
+.hint{color:var(--mute);font-size:14px;margin:4px 0 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><div class="logo" aria-hidden="true"><b>J</b></div><h1>Excel na Prática</h1></div>
+  <nav><a href="/">Glossário</a><a href="/presenca.html" class="on">Presença</a><a href="/prova.html">Prova</a></nav>
+</div></header>
+<main><div class="wrap">
+  <form class="card" id="f" novalidate>
+    <label for="nome">Nome completo</label>
+    <input id="nome" autocomplete="name" maxlength="120" required>
+    <div class="err" id="e-nome"></div>
+    <label for="turma">Turma</label>
+    <select id="turma" required>
+      <option value="">Escolha sua turma</option>
+      <option>Farmácia</option><option>Logística</option><option>Desenvolvimento de Sistemas</option>
+    </select>
+    <div class="err" id="e-turma"></div>
+    <label>Que nota você dá para a aula?</label>
+    <div class="stars" id="stars" role="group" aria-label="Nota de 1 a 5">
+      <button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button><button type="button" aria-pressed="false">5</button>
+    </div>
+    <label for="op">O que você achou da aula?</label>
+    <textarea id="op" maxlength="1000" placeholder="Conte o que gostou, o que foi difícil ou o que quer aprender a mais."></textarea>
+    <button class="send" id="send">Registrar presença</button>
+    <div class="err" id="e-send" aria-live="polite"></div>
+  </form>
+  <div class="card ok" id="done" hidden><b>✓</b><h2 style="margin:0 0 6px">Presença registrada</h2><p class="hint" id="who"></p><p><a href="/prova.html">Ir para a prova</a></p></div>
+</div></main>
+<script>
+{
+const URL_='https://rlgavrcaurckkoekyjxh.supabase.co/rest/v1/excel_presenca',KEY='sb_publishable_Qhu7BE2U-uku5FKcTTqcZg_dMsHPwE3';
+let nota=null;
+const stars=document.getElementById('stars');
+stars.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;nota=+b.textContent;stars.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.textContent<=nota))});
+const f=document.getElementById('f'),send=document.getElementById('send');
+const err=(id,m)=>document.getElementById('e-'+id).textContent=m;
+['nome','turma'].forEach(id=>document.getElementById(id).addEventListener('input',()=>err(id,'')));
+f.addEventListener('submit',async e=>{e.preventDefault();
+  const nome=document.getElementById('nome').value.trim().replace(/\s+/g,' '),turma=document.getElementById('turma').value,op=document.getElementById('op').value.trim();
+  let ok=true;
+  if(nome.split(' ').length<2||nome.length<5){err('nome','Digite seu nome e sobrenome.');ok=false}
+  if(!turma){err('turma','Escolha sua turma.');ok=false}
+  if(!ok)return;
+  send.disabled=true;send.textContent='Enviando…';err('send','');
+  try{
+    const r=await fetch(URL_,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({nome,turma,opiniao:op||null,nota_aula:nota})});
+    if(!r.ok)throw new Error(r.status);
+    f.hidden=true;document.getElementById('done').hidden=false;document.getElementById('who').textContent=nome+' · '+turma;
+  }catch(x){err('send','Não foi possível enviar. Confira a internet e tente de novo.');send.disabled=false;send.textContent='Registrar presença'}
+});
+}
+</script>
+</body>
+</html>

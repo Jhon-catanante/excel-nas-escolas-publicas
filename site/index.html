@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Glossário do Excel | Excel nas Escolas Públicas</title>
-<meta name="description" content="Glossário visual de Excel com passo a passo ilustrado, funções, atalhos e erros comuns.">
+<title>Glossário do Excel</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='20' y='4' width='42' height='56' rx='7' fill='%2321a366'/%3E%3Cpath d='M42 19h20M42 32h20M42 45h20' stroke='%23fff' stroke-opacity='.55' stroke-width='2.5'/%3E%3Crect x='2' y='12' width='40' height='40' rx='7' fill='%230b4d29'/%3E%3Ctext x='22' y='43' font-family='Arial,sans-serif' font-weight='900' font-size='31' fill='%23fff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -17,11 +17,12 @@ code{font-family:"IBM Plex Mono",ui-monospace,monospace;overflow-wrap:anywhere}
 header{position:sticky;top:0;z-index:5;box-shadow:0 6px 20px -12px rgba(0,0,0,.35)}
 .title{background:var(--g);color:#fff}
 .title .wrap{display:flex;align-items:center;gap:12px;padding-block:14px}
-.logo{flex:none;width:34px;height:34px;border-radius:6px;background:#fff;color:var(--g);display:grid;place-items:center;font-weight:800;font-size:19px;position:relative}
-.logo::after{content:"";position:absolute;right:-6px;top:6px;bottom:6px;width:10px;border-radius:2px;background:#21a366}
+.logo{flex:none;width:40px;height:38px;position:relative}
+.logo::before{content:"";position:absolute;left:12px;top:0;right:0;bottom:0;border-radius:5px;background:#21a366 repeating-linear-gradient(transparent 0 8px,#ffffff66 8px 9.5px)}
+.logo b{position:absolute;left:0;top:4px;width:30px;height:30px;border-radius:5px;background:#0b4d29;color:#fff;font:800 21px/30px Figtree,sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 h1{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.1;font-weight:800}
 .title small{display:block;font-size:14px;color:#d8f0e2}
-.win{margin-left:auto;letter-spacing:6px;opacity:.8}
+.pages{margin-left:auto;display:flex;gap:6px}.pages a{color:#fff;text-decoration:none;font-weight:700;background:#0b4d29;padding:8px 14px;border-radius:8px;min-height:40px;display:flex;align-items:center}.pages a:focus-visible{outline:3px solid #ffd23f}
 .ribbon{background:var(--g)}
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
 .tabs button{flex:none;font:600 15px Figtree,sans-serif;color:#e8f6ee;background:transparent;border:0;border-radius:8px 8px 0 0;padding:10px 14px;min-height:44px;cursor:pointer}
@@ -114,9 +115,9 @@ main{padding:22px 0 50px}
 <body>
 <header>
   <div class="title"><div class="wrap">
-    <div class="logo" aria-hidden="true">X</div>
-    <div><h1>Glossário do Excel</h1><small>Excel nas Escolas Públicas · material de apoio</small></div>
-    <span class="win" aria-hidden="true">—▢✕</span>
+    <div class="logo" aria-hidden="true"><b>J</b></div>
+    <div><h1>Glossário do Excel</h1><small>Excel na Prática · material de apoio</small></div>
+    <nav class="pages" aria-label="Páginas"><a href="/presenca.html">Presença</a><a href="/prova.html">Prova</a></nav>
   </div></div>
   <div class="ribbon"><div class="wrap"><div class="tabs" id="tabs" role="toolbar" aria-label="Categorias"></div></div></div>
   <div class="fbar"><div class="wrap">
@@ -277,6 +278,7 @@ const H=[ // passo a passo: [nome, caminho, descrição, dica, [[texto, tela], .
  ['Aperte Ctrl+B',{key:'Ctrl+B'}],['Ou: Arquivo › Salvar',{t:'Arquivo',b:'Salvar',h:'btn'}]]]];
 
 /* exemplos visuais das fórmulas: tela = {d, fx, at, rg, v} */
+const N3=[['','A','B'],['10','5','']];
 const G=[
 ['Somar','Cálculos','=A1+B1','Soma células.','=B2+C2',{d:[['Item','Manhã','Tarde','Total'],['Caneta','10','4',''],['Caderno','4','3',''],['Régua','6','2','']],fx:'=B2+C2',at:'D2',rg:'B2:C2',v:'14'}],
 ['Subtrair','Cálculos','=A1-B1','Diferença entre dois valores.','Saldo: =B2-C2',{d:[['Mês','Entrada','Saída','Saldo'],['Jan','500','320','']],fx:'=B2-C2',at:'D2',rg:'B2:C2',v:'180'}],

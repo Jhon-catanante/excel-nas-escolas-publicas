@@ -1,8 +1,8 @@
 # Excel nas Escolas Públicas
 
 Projeto de extensão universitária em que ministrei uma formação de Excel para estudantes do ensino
-técnico da rede estadual de São Paulo, com um glossário visual criado como material de apoio
-permanente.
+técnico da rede estadual de São Paulo, apoiada por um site com glossário visual, registro de
+presença e prova online.
 
 **Site usado na formação:** https://glossario-excel.vercel.app
 
@@ -32,12 +32,15 @@ seja em desenvolvimento de sistemas, logística ou farmácia.
 | **Nível** | Do básico em diante: interface, fórmulas, funções e organização de dados |
 
 Como a formação tinha um único encontro, o maior risco era o conteúdo se perder depois. Por isso o
-projeto inclui um glossário: um material de consulta que continua disponível para os estudantes e
-para os professores da escola depois da formação.
+projeto inclui um site com três partes: o glossário, que continua disponível como material de
+consulta depois da formação, o registro de presença e uma prova para medir o aprendizado no
+mesmo dia.
 
-## O glossário
+## O site
 
-Uma página web de consulta rápida, pensada para ser usada ao lado do Excel aberto.
+### Glossário
+
+Página de consulta rápida, pensada para ser usada ao lado do Excel aberto.
 
 - **36 passo a passos ilustrados.** Cada tarefa (inserir linha, criar tabela, formatação
   condicional, congelar cabeçalho, entre outras) aparece como uma sequência de telas do Excel
@@ -52,6 +55,23 @@ Uma página web de consulta rápida, pensada para ser usada ao lado do Excel abe
 
 Todos os nomes de funções e atalhos seguem o **Excel em português**.
 
+### Presença
+
+Formulário em que cada estudante registra nome, turma, uma nota de 1 a 5 para a aula e um
+comentário livre. Os registros comprovam a participação e trazem a avaliação da aula pelos próprios
+estudantes.
+
+### Prova
+
+Avaliação com 30 questões de múltipla escolha sobre o que foi trabalhado no encontro: endereço de
+células, ordem das operações, `MÉDIA`, `SOMA`, `SE`, alça de preenchimento, referência relativa,
+formatação condicional e erros comuns. A ordem das questões e das alternativas é embaralhada para
+cada estudante, e o resultado é enviado para o banco de dados para acompanhamento.
+
+Parte das questões trata de erros comuns de quem está começando, como
+dividir duas vezes com `=MÉDIA(B2:E2)/4`, digitar `6.5` com ponto no Excel em português ou criar
+uma referência circular.
+
 ### Decisões técnicas
 
 | Decisão | Motivo |
@@ -60,24 +80,30 @@ Todos os nomes de funções e atalhos seguem o **Excel em português**.
 | Telas do Excel desenhadas em HTML e CSS, não em imagem | O material fica leve, nítido em qualquer tela, e cada passo é descrito por dados, o que facilita incluir novos passo a passos. |
 | Conteúdo descrito em estruturas de dados | Cada verbete e cada passo é um registro; a interface é gerada a partir deles. |
 | Normalização Unicode na busca | Remove acentos antes de comparar, então "funcao" encontra "Função". |
+| Presença e prova gravadas no Supabase pela API REST, só com permissão de inserção | Os estudantes enviam dados pelo navegador, mas as políticas de Row Level Security não permitem que ninguém leia, altere ou apague os registros pela API pública. |
+| Questões e alternativas embaralhadas no navegador | Reduz a cola entre estudantes sentados lado a lado na mesma sala. |
 
 ## Resultados
 
 - Formação realizada com **23 estudantes** do curso técnico em Desenvolvimento de Sistemas.
+- Presença e prova registradas pelo próprio site, no dia da formação.
 - Glossário publicado como material permanente, de acesso livre.
 - Participação registrada por declaração da unidade escolar para a validação da extensão na UNG.
 
 ## Privacidade
 
-Por envolver estudantes menores de idade, este repositório não contém fotos, nomes ou qualquer dado
-pessoal dos participantes, em conformidade com a LGPD. Os nomes que aparecem nos exemplos do
-glossário são fictícios.
+Por envolver estudantes menores de idade, este repositório não contém fotos, nomes, respostas ou
+qualquer dado pessoal dos participantes, em conformidade com a LGPD. Os registros de presença e de
+prova ficam apenas no banco de dados, sem acesso público de leitura. Os nomes que aparecem nos
+exemplos do glossário são fictícios.
 
 ## Estrutura
 
 ```
-glossario/index.html   glossário (página única)
-docs/                  imagens de documentação
+site/index.html      glossário
+site/presenca.html   registro de presença
+site/prova.html      prova online
+docs/                imagens de documentação
 ```
 
 ## Autor
